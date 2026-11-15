@@ -19,3 +19,11 @@ export function useGuardarCliente(existente: boolean) {
     onSuccess: () => qc.invalidateQueries({ queryKey: ["clientes"] }),
   });
 }
+
+export const useCliente = (documento: string | null) =>
+  useQuery({
+    queryKey: ["cliente", documento],
+    queryFn: () => api<Cliente>(`/api/clientes/${encodeURIComponent(documento!)}`),
+    enabled: !!documento,
+    retry: false,
+  });

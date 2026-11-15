@@ -5,6 +5,8 @@ import { ConSesion, SoloAdmin } from "./Guardas";
 import { EnConstruccion } from "./EnConstruccion";
 import { VitrinaPage } from "@/features/productos/VitrinaPage";
 import { ClientesPage } from "@/features/clientes/ClientesPage";
+import { VentaPage } from "@/features/ventas/VentaPage";
+import { FacturasPage } from "@/features/facturas/FacturasPage";
 
 export const router = createBrowserRouter([
   { path: "/login", element: <LoginPage /> },
@@ -15,9 +17,9 @@ export const router = createBrowserRouter([
       children: [
         { index: true, element: <Navigate to="/vitrina" replace /> },
         { path: "vitrina", element: <VitrinaPage /> },
-        { path: "venta", element: <EnConstruccion titulo="Nueva venta" que="Elige el cliente y los productos, mira el ticket armarse y emite la factura." /> },
+        { path: "venta", element: <VentaPage /> },
         { path: "clientes", element: <ClientesPage /> },
-        { path: "facturas", element: <EnConstruccion titulo="Facturas" que="Consulta, imprime y anula facturas." /> },
+        { path: "facturas", element: <FacturasPage /> },
         {
           element: <SoloAdmin />,
           children: [

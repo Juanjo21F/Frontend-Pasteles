@@ -23,3 +23,11 @@
   .chip-off { @apply border-azucar-600 bg-white text-cacao-700 hover:border-cacao-300; }
   .chip-on { @apply border-cacao bg-cacao text-white; }
 }
+
+/* Al imprimir solo sale el ticket. */
+@media print {
+  body * { visibility: hidden !important; }
+  .imprimible, .imprimible * { visibility: visible !important; }
+  .imprimible { position: absolute; left: 0; top: 0; width: 80mm; filter: none !important; }
+  .no-imprimir { display: none !important; }
+}
