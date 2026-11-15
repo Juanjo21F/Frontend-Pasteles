@@ -20,6 +20,11 @@ export default {
         ticket: ['"Courier Prime"', "ui-monospace", "monospace"],
       },
       borderRadius: { pill: "999px" },
+      keyframes: {
+        aparecer: { from: { opacity: "0" }, to: { opacity: "1" } },
+        entrar: { from: { opacity: "0", transform: "translate(var(--tw-translate-x), calc(var(--tw-translate-y) + 6px))" }, to: { opacity: "1" } },
+        imprimir: { from: { opacity: "0", transform: "translateY(-6px)", clipPath: "inset(0 0 100% 0)" }, to: { opacity: "1", transform: "none", clipPath: "inset(0 0 0 0)" } },
+      },
     },
   },
   plugins: [],

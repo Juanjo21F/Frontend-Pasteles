@@ -25,15 +25,15 @@ export function AppLayout() {
   return (
     <div className="min-h-screen lg:grid lg:grid-cols-[232px_minmax(0,1fr)]">
       <aside className="bg-cacao text-azucar lg:sticky lg:top-0 lg:h-screen flex lg:flex-col">
-        <div className="flex items-center gap-3 px-5 h-16 lg:h-20 shrink-0">
+        <div className="hidden sm:flex items-center gap-3 px-5 h-16 lg:h-20 shrink-0">
           <img src="/favicon.svg" alt="" className="h-8 w-8" />
           <span className="font-display text-[17px] font-semibold text-white hidden sm:block">Pastelería</span>
         </div>
-        <nav aria-label="Secciones" className="flex lg:flex-col gap-1 px-3 overflow-x-auto lg:overflow-visible flex-1 items-center lg:items-stretch">
+        <nav aria-label="Secciones" className="flex lg:flex-col gap-1 px-2 sm:px-3 h-16 lg:h-auto overflow-x-auto lg:overflow-visible flex-1 items-center lg:items-stretch">
           {items.map(({ a, texto, icono: Icono }) => (
             <NavLink key={a} to={a}
               className={({ isActive }) =>
-                `flex items-center gap-3 rounded-lg px-3 h-10 text-[14.5px] whitespace-nowrap transition-colors
+                `flex items-center gap-3 rounded-lg px-2.5 sm:px-3 h-10 shrink-0 text-[14.5px] whitespace-nowrap transition-colors
                  ${isActive ? "bg-frambuesa text-white font-semibold" : "text-cacao-300 hover:text-white hover:bg-cacao-700"}`}>
               <Icono className="h-[18px] w-[18px] shrink-0" aria-hidden />
               <span className="hidden md:inline">{texto}</span>

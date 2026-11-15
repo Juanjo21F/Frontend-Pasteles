@@ -16,3 +16,10 @@
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
 }
+
+@layer components {
+  .uppercase-input input { text-transform: uppercase; }
+  .chip { @apply inline-flex items-center gap-1.5 h-9 px-3.5 rounded-pill text-[14px] border transition-colors whitespace-nowrap; }
+  .chip-off { @apply border-azucar-600 bg-white text-cacao-700 hover:border-cacao-300; }
+  .chip-on { @apply border-cacao bg-cacao text-white; }
+}
