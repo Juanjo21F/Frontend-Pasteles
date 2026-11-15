@@ -74,7 +74,7 @@ export function FacturasPage() {
       <Encabezado titulo="Facturas" descripcion="Consulta las ventas, reimprime el ticket o anula una factura." />
 
       <div className="flex flex-wrap items-end justify-between gap-6 mb-6">
-        <div className="space-y-3">
+        <div className="space-y-3 min-w-0 w-full lg:w-auto">
           <div className="flex gap-2 overflow-x-auto pb-1 -mx-1 px-1" role="group" aria-label="Período">
             {PERIODOS.map(p => (
               <button key={p.id} onClick={() => setPeriodo(p.id)} aria-pressed={periodo === p.id}
@@ -90,7 +90,7 @@ export function FacturasPage() {
           </div>
         </div>
         {facturas && (
-          <div className="text-right">
+          <div className="lg:text-right">
             <p className="text-[13px] text-cacao-500">Vendido en el período, sin anuladas</p>
             <p className="font-display text-[30px] font-bold leading-tight tabular-nums">{pesos(totalVendido)}</p>
             <p className="text-[13px] text-cacao-500">{vendido.length} {vendido.length === 1 ? "factura" : "facturas"}</p>
@@ -107,7 +107,27 @@ export function FacturasPage() {
       )}
 
       {visibles.length > 0 && (
-        <div className="rounded-xl border border-azucar-600 bg-white overflow-x-auto">
+        <ul className="sm:hidden rounded-xl border border-azucar-600 bg-white divide-y divide-azucar">
+          {visibles.map(f => {
+            const anulada = f.estado === "ANULADA";
+            return (
+              <li key={f.numero}>
+                <button onClick={() => setAbierta(f)} className="w-full text-left px-4 py-3.5 hover:bg-merengue grid grid-cols-[1fr_auto] gap-x-3 gap-y-0.5">
+                  <span className="font-medium tabular-nums text-frambuesa">{f.numero}</span>
+                  <span className={`justify-self-end font-semibold tabular-nums ${anulada ? "line-through text-cacao-300" : ""}`}>{pesos(f.total)}</span>
+                  <span className="truncate">{nombre.get(f.clienteDocumento) ?? f.clienteDocumento}</span>
+                  <span className={`justify-self-end inline-flex rounded-pill px-2.5 h-6 items-center text-[13px] font-medium
+                    ${anulada ? "bg-error-50 text-error" : "bg-pistacho-50 text-[#3F6328]"}`}>{anulada ? "Anulada" : "Emitida"}</span>
+                  <span className="col-span-2 text-[13px] text-cacao-500">{formatoFechaHora(f.fechaEmision)}</span>
+                </button>
+              </li>
+            );
+          })}
+        </ul>
+      )}
+
+      {visibles.length > 0 && (
+        <div className="hidden sm:block rounded-xl border border-azucar-600 bg-white overflow-x-auto">
           <table className="w-full text-[14.5px] min-w-[620px]">
             <thead className="bg-azucar/60 text-left text-[13px] text-cacao-500">
               <tr>
@@ -125,7 +145,7 @@ export function FacturasPage() {
                 return (
                   <tr key={f.numero} className="hover:bg-merengue cursor-pointer" onClick={() => setAbierta(f)}>
                     <td className="px-4 py-3">
-                      <button className="font-medium tabular-nums text-frambuesa hover:underline" onClick={() => setAbierta(f)}>{f.numero}</button>
+                      <button className="font-medium tabular-nums text-frambuesa hover:underline whitespace-nowrap" onClick={() => setAbierta(f)}>{f.numero}</button>
                     </td>
                     <td className="px-4 py-3 text-cacao-700 whitespace-nowrap">{formatoFechaHora(f.fechaEmision)}</td>
                     <td className="px-4 py-3">
