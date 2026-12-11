@@ -47,7 +47,7 @@ export function LoginPage() {
       <section className="relative bg-cacao text-azucar px-8 py-10 lg:px-14 lg:py-14 flex flex-col justify-between overflow-hidden">
         <div className="flex items-center gap-3">
           <img src="/favicon.svg" alt="" className="h-9 w-9" />
-          <span className="font-display text-lg font-semibold text-white">Pastelería</span>
+          <span className="font-display text-lg font-semibold text-white">CakeManager</span>
         </div>
         <div className="my-14 lg:my-0">
           <h1 className="font-display font-extrabold text-white leading-[0.95] tracking-[-0.03em] text-[52px] sm:text-[68px] xl:text-[84px]">

@@ -1,4 +1,4 @@
-# Frontend · Pastelería
+# Frontend · CakeManager
 
 Interfaz web del sistema de facturación de la pastelería. Consume **AuthCore** (login y usuarios) y el **Domain Service** (productos, clientes, facturas y reportes).
 

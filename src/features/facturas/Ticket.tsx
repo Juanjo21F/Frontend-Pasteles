@@ -27,8 +27,8 @@ export function PapelTicket({ numero, fecha, anulada, children, className = "" }
       <Dientes />
       <div className="bg-white px-6 py-5 font-ticket text-[14px] leading-relaxed text-cacao">
         <div className="text-center">
-          <p className="font-bold text-[18px] tracking-wide">Pastelería</p>
-          <p className="text-cacao-500 text-[12.5px]">Cúcuta, Norte de Santander</p>
+          <p className="font-bold text-[18px] tracking-wide">CakeManager</p>
+          <p className="text-cacao-500 text-[12.5px]">Pastelería · Cúcuta, Norte de Santander</p>
           {numero
             ? <p className="mt-2 font-bold">{numero}</p>
             : <p className="mt-2 text-cacao-500">Venta en curso</p>}

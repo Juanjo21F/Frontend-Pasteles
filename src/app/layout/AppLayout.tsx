@@ -27,7 +27,7 @@ export function AppLayout() {
       <aside className="bg-cacao text-azucar lg:sticky lg:top-0 lg:h-screen flex lg:flex-col">
         <div className="hidden sm:flex items-center gap-3 px-5 h-16 lg:h-20 shrink-0">
           <img src="/favicon.svg" alt="" className="h-8 w-8" />
-          <span className="font-display text-[17px] font-semibold text-white hidden sm:block">Pastelería</span>
+          <span className="font-display text-[17px] font-semibold text-white hidden sm:block">CakeManager</span>
         </div>
         <nav aria-label="Secciones" className="flex lg:flex-col gap-1 px-2 sm:px-3 h-16 lg:h-auto overflow-x-auto lg:overflow-visible flex-1 items-center lg:items-stretch">
           {items.map(({ a, texto, icono: Icono }) => (
